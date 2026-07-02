@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import './App.css';
+import '../src/styles/orderconfirm.css';
 import { Product } from './components/product';
 import { Cart } from './components/cart';
 import asus from './asserts/asus.jpeg';
@@ -83,6 +84,7 @@ const PRODUCTS = [
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
+  const [showConfirmation, setShowConfirmation] = useState(false);
 
   const addToCart = useCallback((product) => {
     setCartItems((prevItems) => [
@@ -96,9 +98,18 @@ function App() {
   }, []);
 
   const checkOut = useCallback(() => {
-    setCartItems([])
+    setShowConfirmation(true)
   }, [])
+
+  const confirmOrder = useCallback(() => {
+    setCartItems([])
+    setShowConfirmation(false)
+  }, [])
+
+  const orderTotal = cartItems.reduce((sum, item) => sum + item.price, 0);
   return (
+    <>
+    
     <div className="App">
       <header className="app_header">
         <h1 className="brand_logo">ShopCart</h1>
@@ -119,7 +130,32 @@ function App() {
           />
         </section>
       </div>
+      {showConfirmation && (
+        <div className='confirmation-overlay'>
+          <div className='confirmation-popup'>
+            <h3 className='order-title'>Confirm your order</h3>
+            <div className='order-items'>
+              {cartItems.map((item) => (
+                <div key={item.cartId} className='order-row'>
+                  <span>{item.name}</span>
+                  <span>${item.price}</span>
+                </div>
+              ))}
+            </div>
+            <div className='order-row order-total'>
+              <span>Total</span>
+              <span>${orderTotal}</span>
+            </div>
+            <div className='order-action'>
+              <button className='btn btn-cancel' onClick={() => setShowConfirmation(false)}>Cancel</button>
+              <button className='btn btn-confirm' onClick={confirmOrder}>Confirm</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
+
+    </>
   );
 }
 

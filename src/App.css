@@ -47,11 +47,3 @@ body {
   gap: 20px;
 }
 
-.cart_section_wrapper {
-  flex: 1;
-  min-width: 320px;
-  padding: 20px;
-  box-sizing: border-box;
-  overflow: hidden;
-  height: 100%;
-}
