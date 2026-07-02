@@ -39,9 +39,8 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   overflow-y: auto;
-  min-height: 0;
 }
 .order-row {
   display: flex;
